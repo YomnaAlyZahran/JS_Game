@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>LearnDrirectionsGame</title>
+        <style>
+            .game-container{
+                /* display items in a row */
+                display: flex;
+                /* عشان يبقوا صفوف تحت بعض */
+                flex-wrap: wrap;
+                /* لما بكبرهم بيعمل مسافات بين المربعات ليه؟ */
+                width: 300px;
+                height: 300px;
+            }
+            .square{
+                /* flexible box(button container) initial size */
+                flex-basis: calc(33.33% - 2px);
+                height: 100px;
+                border: 1px solid black;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .click-button {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                /* how to draw => on them? */
+                background-color: #3498db;
+                color: white;
+                border: none;
+                font-size: 16px;
+                /* changes mouse to a hand */
+                cursor: pointer;
+                }
+        </style>
+    </head>
+    <body>
+        <h1>Welcome to Learn Directions Game!</h1>
+        <p>Imagine you're standing in the center of the grid</p>
+        <p>Read the current direction and press on the right direction button of the grid:</p>
+        <!-- data-direction is a data attribute we created to access in JS (instead of id(array)) -->
+        <div class="game-container">
+          <div class="square" id="square1">
+            <button class="click-button" data-direction="north-west">?</button>
+          </div>
+          <div class="square" id="square2">
+            <button class="click-button" data-direction="north">?</button>
+          </div>
+          <div class="square" id="square3">
+            <button class="click-button" data-direction="north-east">?</button>
+          </div>
+          <div class="square" id="square4">
+            <button class="click-button" data-direction="west">?</button>
+        </div>
+        <div class="square" id="square5">
+            <button class="click-button" data-direction="center">?</button>
+         </div>
+         <div class="square" id="square6">
+            <button class="click-button" data-direction="east">?</button>
+         </div>
+         <div class="square" id="square7">
+            <button class="click-button" data-direction="south-west">?</button>
+         </div>
+         <div class="square" id="square8">
+            <button class="click-button" data-direction="south">?</button>
+         </div>
+         <div class="square" id="square9">
+            <button class="click-button" data-direction="south-east">?</button>
+         </div>
+
+        </div>
+        <p>Current direction: <span id="direction"></span></p>
+        <p>Score: <span id="score"></span></p>
+        <!-- <p>current direction</p>
+        <p id="direction"></p> -->
+        <script>
+            // hold all buttons(direction options) by class
+            let squares = document.querySelectorAll('.square');
+            // hold the direction span that changes randomly(the question) by id
+            let directionText = document.querySelector('#direction')
+            // hold the score span that changes based on right answers by id
+            let scoreText = document.querySelector('#score')
+            // store the function that changes Q randomly in a variable
+            let currentDirection = getRandomValue();
+            // set score initially = 0
+            let score = 0
+
+            squares.forEach(square => {
+                // calls a function for each square using =>
+                // hold all buttons
+                let button = square.querySelector('.click-button')
+                button.addEventListener('click',() => {
+                    // dataset: to access the data attribute we created in HTML()
+                    let direction = button.dataset.direction;
+                    // now, compare button data with question data
+                    if (direction===currentDirection){
+                       score++;
+                     scoreText.textContent = score;
+                     currentDirection = getRandomValue();
+                     directionText.textContent = currentDirection;
+                    } 
+                    else {
+                     alert('Wrong answer!');
+                      }
+                 });
+             });
+
+        // random questions
+        // how to not include center? didn't work
+        // how to not repeat questions?
+        function getRandomValue() {
+        let values = ['north', 'east', 'center' ,'south', 'west', 'north-east', 'north-west', 'south-east', 'south-west'];
+        let randomIndex = Math.floor(Math.random() * values.length);
+        return values[randomIndex];
+         }
+            directionText.textContent = currentDirection;
+            scoreText.textContent = score;
+        </script>
+    </body>
+</html>
